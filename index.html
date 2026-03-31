@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANCHOR | 車の未来を、この手で創る。</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo-wrap">
+        <div class="loader-line loader-line-top"></div>
+        <div class="loader-logo">ANCHOR</div>
+        <div class="loader-tagline">AUTO BODY WORKS</div>
+        <div class="loader-line loader-line-bottom"></div>
+      </div>
+      <div class="loader-counter" id="loaderCounter">0</div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-text">ANCHOR</span>
+        <span class="logo-sub">AUTO BODY WORKS</span>
+      </a>
+      <nav class="nav-desktop">
+        <ul>
+          <li><a href="#about" data-text="ABOUT">ABOUT</a></li>
+          <li><a href="#service" data-text="SERVICE">SERVICE</a></li>
+          <li><a href="#works" data-text="WORKS">WORKS</a></li>
+          <li><a href="#facility" data-text="FACILITY">FACILITY</a></li>
+          <li><a href="#company" data-text="COMPANY">COMPANY</a></li>
+          <li><a href="#recruit" data-text="RECRUIT">RECRUIT</a></li>
+          <li><a href="#contact" class="nav-contact">CONTACT</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-inner">
+      <ul>
+        <li><a href="#about"><span>01</span>ABOUT</a></li>
+        <li><a href="#service"><span>02</span>SERVICE</a></li>
+        <li><a href="#works"><span>03</span>WORKS</a></li>
+        <li><a href="#facility"><span>04</span>FACILITY</a></li>
+        <li><a href="#company"><span>05</span>COMPANY</a></li>
+        <li><a href="#recruit"><span>06</span>RECRUIT</a></li>
+        <li><a href="#contact"><span>07</span>CONTACT</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-bg">
+      <canvas id="heroCanvas"></canvas>
+      <div class="hero-grid-overlay"></div>
+      <div class="hero-noise"></div>
+    </div>
+
+    <!-- Giant background text -->
+    <div class="hero-giant-text" aria-hidden="true">
+      <span class="giant-letter" data-letter="A">A</span>
+      <span class="giant-letter" data-letter="N">N</span>
+      <span class="giant-letter" data-letter="C">C</span>
+      <span class="giant-letter" data-letter="H">H</span>
+      <span class="giant-letter" data-letter="O">O</span>
+      <span class="giant-letter" data-letter="R">R</span>
+    </div>
+
+    <!-- Glowing orbs -->
+    <div class="hero-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Horizontal accent lines -->
+    <div class="hero-h-lines">
+      <div class="h-line h-line-1"></div>
+      <div class="h-line h-line-2"></div>
+      <div class="h-line h-line-3"></div>
+    </div>
+
+    <!-- Scan lines -->
+    <div class="hero-scanlines"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-line"></span>
+        <span class="hero-badge-text">AUTO BODY WORKS</span>
+        <span class="hero-badge-line"></span>
+      </div>
+
+      <div class="hero-logo-main reveal-up">
+        <span class="hero-anchor-text" id="heroAnchorText">ANCHOR</span>
+      </div>
+
+      <p class="hero-tagline reveal-up">車の未来を、この手で創る。</p>
+
+      <p class="hero-desc reveal-up">
+        板金塗装・整備のプロフェッショナル集団<br>最先端の技術と確かな職人技で、あなたの愛車を完璧に。
+      </p>
+
+      <div class="hero-buttons reveal-up">
+        <a href="#contact" class="btn-primary">
+          <span class="btn-text">お問い合わせ</span>
+          <span class="btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a href="#works" class="btn-ghost">
+          <span class="btn-text">施工実績を見る</span>
+        </a>
+      </div>
+
+      <div class="hero-info-bar reveal-up">
+        <div class="info-item">
+          <span class="info-label">LOCATION</span>
+          <span class="info-value">CHIBA, JAPAN</span>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-item">
+          <span class="info-label">ESTABLISHED</span>
+          <span class="info-value">2026</span>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-item">
+          <span class="info-label">SPECIALTY</span>
+          <span class="info-value">AUTO BODY</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>SCROLL DOWN</span>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <span>BODY REPAIR</span><span class="marquee-dot"></span>
+        <span>PAINTING</span><span class="marquee-dot"></span>
+        <span>COATING</span><span class="marquee-dot"></span>
+        <span>INSPECTION</span><span class="marquee-dot"></span>
+        <span>CUSTOM PAINT</span><span class="marquee-dot"></span>
+        <span>DENT REPAIR</span><span class="marquee-dot"></span>
+        <span>BODY REPAIR</span><span class="marquee-dot"></span>
+        <span>PAINTING</span><span class="marquee-dot"></span>
+        <span>COATING</span><span class="marquee-dot"></span>
+        <span>INSPECTION</span><span class="marquee-dot"></span>
+        <span>CUSTOM PAINT</span><span class="marquee-dot"></span>
+        <span>DENT REPAIR</span><span class="marquee-dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header" data-scroll>
+        <div class="section-header-top">
+          <span class="section-number">01</span>
+          <span class="section-line"></span>
+        </div>
+        <h2 class="section-title split-text">ABOUT</h2>
+        <p class="section-title-jp">ANCHORについて</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text" data-scroll>
+          <h3 class="about-heading">確かな技術で、<br>信頼という名の<span class="text-gradient">錨</span>を下ろす。</h3>
+          <p>ANCHORは、自動車の板金塗装・整備を専門とするプロフェッショナル集団です。「ANCHOR（錨）」という社名には、お客様にとって揺るぎない信頼の拠り所でありたいという想いを込めています。</p>
+          <p>最新の設備と熟練の技術者が、一台一台のお車に真摯に向き合い、新車同様の輝きを取り戻します。小さなキズの修復から大規模な板金修理まで、あらゆるニーズにお応えします。</p>
+        </div>
+        <div class="about-image-stack" data-scroll>
+          <div class="about-img about-img-main">
+            <img src="assets/images/booth.jpg" alt="最新の塗装ブース" loading="lazy">
+          </div>
+          <div class="about-img about-img-sub">
+            <img src="assets/images/porsche-gts.jpg" alt="ポルシェ GTS" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="about-stats" data-scroll>
+        <div class="stat-card">
+          <div class="stat-number-wrap">
+            <span class="stat-number" data-target="15">0</span><span class="stat-suffix">年+</span>
+          </div>
+          <span class="stat-label">業界経験</span>
+          <div class="stat-bar"><div class="stat-bar-fill" data-width="75"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number-wrap">
+            <span class="stat-number" data-target="3000">0</span><span class="stat-suffix">台+</span>
+          </div>
+          <span class="stat-label">年間施工実績</span>
+          <div class="stat-bar"><div class="stat-bar-fill" data-width="90"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number-wrap">
+            <span class="stat-number" data-target="98">0</span><span class="stat-suffix">%</span>
+          </div>
+          <span class="stat-label">顧客満足度</span>
+          <div class="stat-bar"><div class="stat-bar-fill" data-width="98"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Section -->
+  <section id="service" class="section section-dark">
+    <div class="container">
+      <div class="section-header" data-scroll>
+        <div class="section-header-top">
+          <span class="section-number">02</span>
+          <span class="section-line"></span>
+        </div>
+        <h2 class="section-title split-text">SERVICE</h2>
+        <p class="section-title-jp">サービス</p>
+      </div>
+      <div class="service-list">
+        <div class="service-item" data-scroll data-image="assets/images/body-repair.jpg">
+          <div class="service-item-inner">
+            <span class="service-num">01</span>
+            <div class="service-info">
+              <h3>板金修理</h3>
+              <p>事故や衝突による車体の損傷を、熟練の技術で元通りに修復。フレーム修正から外板パネルの整形まで、高精度な仕上がりをお約束します。</p>
+            </div>
+            <div class="service-arrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+          </div>
+        </div>
+        <div class="service-item" data-scroll data-image="assets/images/blue-paint.jpg">
+          <div class="service-item-inner">
+            <span class="service-num">02</span>
+            <div class="service-info">
+              <h3>塗装・カラーリング</h3>
+              <p>コンピューター調色システムによる完璧なカラーマッチング。最新の塗装ブースで、ムラのない美しい仕上がりを実現します。</p>
+            </div>
+            <div class="service-arrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+          </div>
+        </div>
+        <div class="service-item" data-scroll data-image="assets/images/masking-paint.jpg">
+          <div class="service-item-inner">
+            <span class="service-num">03</span>
+            <div class="service-info">
+              <h3>キズ・ヘコミ修理</h3>
+              <p>ドアパンチやすり傷など、日常の小さなダメージを迅速に修復。デントリペア技術で、塗装を傷めずにヘコミを除去します。</p>
+            </div>
+            <div class="service-arrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+          </div>
+        </div>
+        <div class="service-item" data-scroll data-image="assets/images/engine-test.jpg">
+          <div class="service-item-inner">
+            <span class="service-num">04</span>
+            <div class="service-info">
+              <h3>車検・整備</h3>
+              <p>法定点検から車検まで、安全・安心のカーライフをサポート。経験豊富な整備士が、お車の状態を丁寧に診断します。</p>
+            </div>
+            <div class="service-arrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+          </div>
+        </div>
+        <div class="service-item" data-scroll data-image="assets/images/audi-grey.jpg">
+          <div class="service-item-inner">
+            <span class="service-num">05</span>
+            <div class="service-info">
+              <h3>コーティング</h3>
+              <p>ガラスコーティング・セラミックコーティングで、新車の輝きを長期間キープ。紫外線や汚れからボディを守ります。</p>
+            </div>
+            <div class="service-arrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+          </div>
+        </div>
+        <div class="service-item" data-scroll data-image="assets/images/crown-white.jpg">
+          <div class="service-item-inner">
+            <span class="service-num">06</span>
+            <div class="service-info">
+              <h3>保険対応</h3>
+              <p>各種保険会社との連携で、面倒な手続きもスムーズに対応。お客様のご負担を最小限に抑えるサポート体制を整えています。</p>
+            </div>
+            <div class="service-arrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <!-- Hover image preview for services -->
+      <div class="service-image-preview" id="servicePreview">
+        <img src="" alt="" id="servicePreviewImg">
+      </div>
+    </div>
+  </section>
+
+  <!-- Works / Gallery Section -->
+  <section id="works" class="section">
+    <div class="container">
+      <div class="section-header" data-scroll>
+        <div class="section-header-top">
+          <span class="section-number">03</span>
+          <span class="section-line"></span>
+        </div>
+        <h2 class="section-title split-text">WORKS</h2>
+        <p class="section-title-jp">施工実績</p>
+      </div>
+    </div>
+    <div class="works-showcase">
+      <div class="works-card" data-scroll>
+        <div class="works-card-img">
+          <img src="assets/images/audi-grey.jpg" alt="Audi S4" loading="lazy">
+        </div>
+        <div class="works-card-info">
+          <span class="works-tag">COATING</span>
+          <h4>Audi A4/S4</h4>
+          <p>フルコーティング施工</p>
+        </div>
+      </div>
+      <div class="works-card" data-scroll>
+        <div class="works-card-img">
+          <img src="assets/images/crown-white.jpg" alt="Toyota Crown" loading="lazy">
+        </div>
+        <div class="works-card-info">
+          <span class="works-tag">REPAIR</span>
+          <h4>Toyota Crown</h4>
+          <p>フロント周り板金修理</p>
+        </div>
+      </div>
+      <div class="works-card" data-scroll>
+        <div class="works-card-img">
+          <img src="assets/images/porsche-gts.jpg" alt="Porsche Macan GTS" loading="lazy">
+        </div>
+        <div class="works-card-info">
+          <span class="works-tag">COATING</span>
+          <h4>Porsche Macan GTS</h4>
+          <p>セラミックコーティング</p>
+        </div>
+      </div>
+      <div class="works-card" data-scroll>
+        <div class="works-card-img">
+          <img src="assets/images/bmw-repair.jpg" alt="BMW X3" loading="lazy">
+        </div>
+        <div class="works-card-info">
+          <span class="works-tag">REPAIR</span>
+          <h4>BMW X3</h4>
+          <p>足回り修理・整備</p>
+        </div>
+      </div>
+      <div class="works-card" data-scroll>
+        <div class="works-card-img">
+          <img src="assets/images/blue-paint.jpg" alt="カスタムペイント" loading="lazy">
+        </div>
+        <div class="works-card-info">
+          <span class="works-tag">PAINT</span>
+          <h4>Custom Paint</h4>
+          <p>鮮やかなブルー塗装</p>
+        </div>
+      </div>
+      <div class="works-card" data-scroll>
+        <div class="works-card-img">
+          <img src="assets/images/masking-paint.jpg" alt="マスキング塗装" loading="lazy">
+        </div>
+        <div class="works-card-info">
+          <span class="works-tag">PAINT</span>
+          <h4>精密マスキング塗装</h4>
+          <p>丁寧な養生と仕上げ</p>
+        </div>
+      </div>
+      <div class="works-card" data-scroll>
+        <div class="works-card-img">
+          <img src="assets/images/body-repair.jpg" alt="板金修理" loading="lazy">
+        </div>
+        <div class="works-card-info">
+          <span class="works-tag">BODY</span>
+          <h4>フルボディリペア</h4>
+          <p>大規模損傷の完全復元</p>
+        </div>
+      </div>
+      <div class="works-card" data-scroll>
+        <div class="works-card-img">
+          <img src="assets/images/booth.jpg" alt="塗装ブース" loading="lazy">
+        </div>
+        <div class="works-card-info">
+          <span class="works-tag">PAINT</span>
+          <h4>Audi A3 全塗装</h4>
+          <p>パールホワイト仕上げ</p>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="works-cta" data-scroll>
+        <a href="https://www.instagram.com/anchor_jpn" target="_blank" rel="noopener" class="btn-outline-glow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          <span>Instagramで施工実績をもっと見る</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facility Section -->
+  <section id="facility" class="section section-dark">
+    <div class="container">
+      <div class="section-header" data-scroll>
+        <div class="section-header-top">
+          <span class="section-number">04</span>
+          <span class="section-line"></span>
+        </div>
+        <h2 class="section-title split-text">FACILITY</h2>
+        <p class="section-title-jp">設備紹介</p>
+      </div>
+      <div class="facility-grid">
+        <div class="facility-card" data-scroll>
+          <div class="facility-card-img">
+            <img src="assets/images/booth.jpg" alt="塗装ブース" loading="lazy">
+            <div class="facility-card-overlay">
+              <div class="facility-card-number">01</div>
+            </div>
+          </div>
+          <div class="facility-card-body">
+            <h3>最新塗装ブース</h3>
+            <p>温度・湿度を自動制御する最新のダウンドラフト式塗装ブースを完備。クリーンな環境で均一な塗装を実現します。</p>
+          </div>
+        </div>
+        <div class="facility-card" data-scroll>
+          <div class="facility-card-img">
+            <img src="assets/images/paint-room.jpg" alt="調色室" loading="lazy">
+            <div class="facility-card-overlay">
+              <div class="facility-card-number">02</div>
+            </div>
+          </div>
+          <div class="facility-card-body">
+            <h3>コンピューター調色システム</h3>
+            <p>ROCK PAINT社の最新調色システムを導入。数万色のデータベースから、お車の色を精密に再現します。</p>
+          </div>
+        </div>
+        <div class="facility-card" data-scroll>
+          <div class="facility-card-img">
+            <img src="assets/images/engine-test.jpg" alt="整備" loading="lazy">
+            <div class="facility-card-overlay">
+              <div class="facility-card-number">03</div>
+            </div>
+          </div>
+          <div class="facility-card-body">
+            <h3>精密診断機器</h3>
+            <p>エンジンの圧縮テストをはじめ、最新の診断機器を用いてお車の状態を正確に把握。確実な整備をお約束します。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section (NEW) -->
+  <section id="process" class="section">
+    <div class="container">
+      <div class="section-header" data-scroll>
+        <div class="section-header-top">
+          <span class="section-number">05</span>
+          <span class="section-line"></span>
+        </div>
+        <h2 class="section-title split-text">PROCESS</h2>
+        <p class="section-title-jp">修理の流れ</p>
+      </div>
+      <div class="process-timeline">
+        <div class="process-line" id="processLine"></div>
+        <div class="process-step" data-scroll>
+          <div class="process-step-dot"></div>
+          <div class="process-step-content">
+            <span class="process-step-num">STEP 01</span>
+            <h3>お問い合わせ・お見積り</h3>
+            <p>お電話またはフォームからお気軽にご連絡ください。無料でお見積りいたします。</p>
+          </div>
+        </div>
+        <div class="process-step" data-scroll>
+          <div class="process-step-dot"></div>
+          <div class="process-step-content">
+            <span class="process-step-num">STEP 02</span>
+            <h3>入庫・診断</h3>
+            <p>お車をお預かりし、損傷箇所を詳しく診断。最適な修理プランをご提案します。</p>
+          </div>
+        </div>
+        <div class="process-step" data-scroll>
+          <div class="process-step-dot"></div>
+          <div class="process-step-content">
+            <span class="process-step-num">STEP 03</span>
+            <h3>板金・塗装作業</h3>
+            <p>熟練のスタッフが丁寧に作業。最新設備で完璧な仕上がりを追求します。</p>
+          </div>
+        </div>
+        <div class="process-step" data-scroll>
+          <div class="process-step-dot"></div>
+          <div class="process-step-content">
+            <span class="process-step-num">STEP 04</span>
+            <h3>品質検査・納車</h3>
+            <p>厳しい品質チェックを通過後、ピカピカの状態でお引き渡しいたします。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company Section -->
+  <section id="company" class="section section-dark">
+    <div class="container">
+      <div class="section-header" data-scroll>
+        <div class="section-header-top">
+          <span class="section-number">06</span>
+          <span class="section-line"></span>
+        </div>
+        <h2 class="section-title split-text">COMPANY</h2>
+        <p class="section-title-jp">会社概要</p>
+      </div>
+      <div class="company-table" data-scroll>
+        <div class="company-row">
+          <div class="company-th">会社名</div>
+          <div class="company-td">株式会社アンカー</div>
+        </div>
+        <div class="company-row">
+          <div class="company-th">代表者</div>
+          <div class="company-td">中山 敬斗</div>
+        </div>
+        <div class="company-row">
+          <div class="company-th">設立</div>
+          <div class="company-td">2026年4月1日</div>
+        </div>
+        <div class="company-row">
+          <div class="company-th">所在地</div>
+          <div class="company-td">〒299-0256　千葉県袖ケ浦市飯富1611-1</div>
+        </div>
+        <div class="company-row">
+          <div class="company-th">TEL</div>
+          <div class="company-td"><a href="tel:09093984982">090-9398-4982</a></div>
+        </div>
+        <div class="company-row">
+          <div class="company-th">事業内容</div>
+          <div class="company-td">自動車板金塗装 / キズ・ヘコミ修理 / 車検・整備 / コーティング / カスタムペイント</div>
+        </div>
+        <div class="company-row">
+          <div class="company-th">営業時間</div>
+          <div class="company-td">9:00〜18:00（日曜・祝日定休）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recruit Section -->
+  <section id="recruit" class="section">
+    <div class="container">
+      <div class="section-header" data-scroll>
+        <div class="section-header-top">
+          <span class="section-number">07</span>
+          <span class="section-line"></span>
+        </div>
+        <h2 class="section-title split-text">RECRUIT</h2>
+        <p class="section-title-jp">採用情報</p>
+      </div>
+      <div class="recruit-content">
+        <div class="recruit-message" data-scroll>
+          <h3>共に未来を創る<br>仲間を<span class="text-gradient">募集</span>しています。</h3>
+          <p>ANCHORでは、車が好きで、技術を磨きたいという情熱を持った方を募集しています。経験者はもちろん、未経験の方でも一から丁寧に指導します。最新の設備と技術に触れながら、プロフェッショナルとして成長できる環境がここにあります。</p>
+        </div>
+        <div class="recruit-positions">
+          <div class="position-card" data-scroll>
+            <div class="position-card-header">
+              <span class="position-tag">正社員</span>
+              <h4>板金塗装スタッフ</h4>
+            </div>
+            <p>自動車の板金・塗装業務全般。経験者優遇・未経験者歓迎。</p>
+            <ul>
+              <li>月給 XX万円〜（経験・能力による）</li>
+              <li>社会保険完備</li>
+              <li>資格取得支援あり</li>
+            </ul>
+          </div>
+          <div class="position-card" data-scroll>
+            <div class="position-card-header">
+              <span class="position-tag">正社員</span>
+              <h4>自動車整備士</h4>
+            </div>
+            <p>車検・一般整備業務。整備士資格保持者優遇。</p>
+            <ul>
+              <li>月給 XX万円〜（経験・能力による）</li>
+              <li>社会保険完備</li>
+              <li>資格取得支援あり</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section section-dark">
+    <div class="container">
+      <div class="section-header" data-scroll>
+        <div class="section-header-top">
+          <span class="section-number">08</span>
+          <span class="section-line"></span>
+        </div>
+        <h2 class="section-title split-text">CONTACT</h2>
+        <p class="section-title-jp">お問い合わせ</p>
+      </div>
+      <div class="contact-content">
+        <div class="contact-info" data-scroll>
+          <p class="contact-lead">お車のお悩み、お見積りなど<br>お気軽にお問い合わせください。</p>
+          <div class="contact-tel">
+            <span class="contact-tel-label">お電話でのお問い合わせ</span>
+            <a href="tel:09093984982" class="contact-tel-number">
+              <span class="tel-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></span>
+              090-9398-4982
+            </a>
+            <span class="contact-tel-time">受付時間 9:00〜18:00（日曜・祝日除く）</span>
+          </div>
+          <div class="contact-map-placeholder">
+            <div class="map-pin"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <p>千葉県袖ケ浦市飯富1611-1</p>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm" data-scroll>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">お名前 <span class="required">必須</span></label>
+              <input type="text" id="name" name="name" required placeholder="例：山田 太郎">
+            </div>
+            <div class="form-group">
+              <label for="email">メールアドレス <span class="required">必須</span></label>
+              <input type="email" id="email" name="email" required placeholder="例：info@example.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tel">電話番号</label>
+              <input type="tel" id="tel" name="tel" placeholder="例：090-1234-5678">
+            </div>
+            <div class="form-group">
+              <label for="category">お問い合わせ種別</label>
+              <select id="category" name="category">
+                <option value="">選択してください</option>
+                <option value="estimate">お見積り</option>
+                <option value="repair">修理のご相談</option>
+                <option value="inspection">車検のご依頼</option>
+                <option value="coating">コーティング</option>
+                <option value="recruit">採用について</option>
+                <option value="other">その他</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">お問い合わせ内容 <span class="required">必須</span></label>
+            <textarea id="message" name="message" rows="6" required placeholder="お問い合わせ内容をご記入ください"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            <span class="btn-text">送信する</span>
+            <span class="btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-text">ANCHOR</span>
+          <span class="logo-sub">AUTO BODY WORKS</span>
+          <p class="footer-address">〒299-0256　千葉県袖ケ浦市飯富1611-1<br>TEL: 090-9398-4982</p>
+        </div>
+        <div class="footer-nav">
+          <div class="footer-nav-col">
+            <a href="#about">ABOUT</a>
+            <a href="#service">SERVICE</a>
+            <a href="#works">WORKS</a>
+            <a href="#facility">FACILITY</a>
+          </div>
+          <div class="footer-nav-col">
+            <a href="#company">COMPANY</a>
+            <a href="#recruit">RECRUIT</a>
+            <a href="#contact">CONTACT</a>
+          </div>
+        </div>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/anchor_jpn" target="_blank" rel="noopener" aria-label="Instagram" class="social-link">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 ANCHOR AUTO BODY WORKS. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="ページトップへ">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
